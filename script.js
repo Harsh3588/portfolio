@@ -1,66 +1,108 @@
-const canvas = document.getElementById("scene");
-const ctx = canvas.getContext("2d");
-let w, h, dpr, points = [];
-function resize(){
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  w = innerWidth; h = innerHeight;
-  canvas.width = w*dpr; canvas.height = h*dpr;
-  canvas.style.width = w+"px"; canvas.style.height = h+"px";
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  points = Array.from({length: Math.min(95, Math.floor(w/15))}, () => ({
-    x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.3+.2,
-    vx:(Math.random()-.5)*.16, vy:(Math.random()-.5)*.16
-  }));
-}
-function draw(){
-  ctx.clearRect(0,0,w,h);
-  const grad = ctx.createRadialGradient(w*.75,h*.22,0,w*.75,h*.22,Math.max(w,h)*.65);
-  grad.addColorStop(0,"rgba(160,190,55,.055)"); grad.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
-  for(const p of points){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(220,235,170,.22)";ctx.fill();
+// ==========================================
+// 1. THREE.JS 3D BACKGROUND SCENE
+// ==========================================
+const canvas = document.getElementById('scene');
+
+if (canvas && typeof THREE !== 'undefined') {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // 3D Geometric Torus Knot
+  const geometry = new THREE.TorusKnotGeometry(7, 2, 100, 16);
+  const material = new THREE.MeshBasicMaterial({
+    color: 0x58a6ff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.15
+  });
+  const torusKnot = new THREE.Mesh(geometry, material);
+  torusKnot.position.set(10, 0, -10);
+  scene.add(torusKnot);
+
+  // 3D Ambient Dust / Particle Field
+  const starGeo = new THREE.BufferGeometry();
+  const starCount = 550;
+  const positions = new Float32Array(starCount * 3);
+
+  for (let i = 0; i < starCount * 3; i++) {
+    positions[i] = (Math.random() - 0.5) * 70;
   }
-  requestAnimationFrame(draw);
-}
-addEventListener("resize",resize); resize(); draw();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-const reveal = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform="translateY(0)";reveal.unobserve(e.target)}})
-},{threshold:.08});
-document.querySelectorAll(".project,.principle,.stack-grid>div,.about-body,.statement h2,.statement .large-copy").forEach(el=>{
-  el.style.opacity=0;el.style.transform="translateY(24px)";el.style.transition="opacity .8s ease, transform .8s ease";reveal.observe(el);
-});
+  const starMat = new THREE.PointsMaterial({
+    color: 0x8b5cf6,
+    size: 0.15,
+    transparent: true,
+    opacity: 0.6
+  });
+  const starField = new THREE.Points(starGeo, starMat);
+  scene.add(starField);
 
-addEventListener("pointermove", e=>{
-  document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
-  document.documentElement.style.setProperty("--my", `${e.clientY}px`);
-});
+  camera.position.z = 20;
 
+  // Mouse Parallax tracking
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetX = 0;
+  let targetY = 0;
 
-// Pointer-driven depth on the hero orb.
-const orbWrap = document.querySelector(".orb-wrap");
-if (orbWrap) {
-  addEventListener("pointermove", (e) => {
-    const x = (e.clientX / innerWidth - .5) * 2;
-    const y = (e.clientY / innerHeight - .5) * 2;
-    orbWrap.style.transform = `translate(${x * 10}px, ${y * 8}px)`;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX - window.innerWidth / 2) * 0.0008;
+    mouseY = (e.clientY - window.innerHeight / 2) * 0.0008;
+  });
+
+  function renderLoop() {
+    requestAnimationFrame(renderLoop);
+
+    // Smooth camera inertia
+    targetX += (mouseX - targetX) * 0.05;
+    targetY += (mouseY - targetY) * 0.05;
+
+    camera.position.x = targetX * 10;
+    camera.position.y = -targetY * 10;
+    camera.lookAt(scene.position);
+
+    // Continuous 3D rotation
+    torusKnot.rotation.x += 0.0025;
+    torusKnot.rotation.y += 0.0035;
+    starField.rotation.y -= 0.0005;
+
+    renderer.render(scene, camera);
+  }
+  renderLoop();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
   });
 }
 
-// Magnetic hover effect for primary links.
-document.querySelectorAll(".button, .nav-cta, .text-link, .contact-email").forEach(el => {
-  el.addEventListener("pointermove", e => {
-    const r = el.getBoundingClientRect();
-    const x = e.clientX - (r.left + r.width/2);
-    const y = e.clientY - (r.top + r.height/2);
-    el.style.transform = `translate(${x*.08}px, ${y*.08}px)`;
-  });
-  el.addEventListener("pointerleave", () => el.style.transform = "");
-});
+// ==========================================
+// 2. 3D CARD TILT EFFECT (Mouse tracking)
+// ==========================================
+const tiltTargets = document.querySelectorAll('.project, .stack-grid > div, .principle');
 
-// Dynamic year.
-document.querySelectorAll("footer span:first-child").forEach(el => {
-  el.innerHTML = `HARSH VISHWAKARMA © ${new Date().getFullYear()}`;
+tiltTargets.forEach((card) => {
+  card.style.transformStyle = 'preserve-3d';
+  card.style.transition = 'transform 0.15s ease-out, border-color 0.3s ease';
+
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+
+    const rotX = -(y / rect.height) * 12;
+    const rotY = (x / rect.width) * 12;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+  });
 });
