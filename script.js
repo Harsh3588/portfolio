@@ -85,7 +85,7 @@ if (canvas && typeof THREE !== 'undefined') {
 // ==========================================
 // 2. 3D CARD TILT EFFECT (Mouse tracking)
 // ==========================================
-const tiltTargets = document.querySelectorAll('.project, .stack-grid > div, .principle');
+const tiltTargets = document.querySelectorAll('.project, .stack-grid > div, .principle, .cert-card, .exp-card');
 
 tiltTargets.forEach((card) => {
   card.style.transformStyle = 'preserve-3d';

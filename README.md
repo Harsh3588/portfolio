@@ -2,46 +2,77 @@
 
 # 👋 Hey, I'm Harsh Vishwakarma
 
-### `Java Developer` • `Python` • `Data Science` • `Interactive Web`
+### `Java` • `Python` • `SQL` • `Web Technologies` • `Data Science`
 
 <p>
   <a href="https://github.com/Harsh3588">
-    <img src="https://img.shields.io/badge/GitHub-Harsh3588-181717?style=for-the-badge&logo=github" />
+    <img src="https://img.shields.io/badge/GitHub-Harsh3588-181717?style=for-the-badge&logo=github" alt="GitHub" />
   </a>
   <a href="https://www.linkedin.com/in/harsh-vishwakarma19/">
-    <img src="https://img.shields.io/badge/LinkedIn-Harsh%20Vishwakarma-0A66C2?style=for-the-badge&logo=linkedin" />
+    <img src="https://img.shields.io/badge/LinkedIn-Harsh%20Vishwakarma-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn" />
   </a>
   <a href="https://leetcode.com/u/rHYWi80MaH/">
-    <img src="https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode" />
+    <img src="https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode" alt="LeetCode" />
+  </a>
+  <a href="mailto:harshvishwakarma1556@gmail.com">
+    <img src="https://img.shields.io/badge/Email-harshvishwakarma1556%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&center=true&vCenter=true&width=650&lines=Building+digital+things+that+matter;Java+%7C+Python+%7C+SQL+%7C+JavaScript;Interactive+3D+Web+%7C+Backend+%7C+Data;Welcome+to+my+GitHub!" alt="Typing SVG" />
 
 </div>
 
 ---
 
-## 🌐 Live Interactive 3D Portfolio
+## 🌐 Live Portfolio
 
-Experience my work, interactive 3D WebGL visuals, and technical stack live:
-
-👉 **[Launch Live Portfolio ↗](https://harsh3588.github.io/3D-Animated-Portfolio/)** *(replace with your exact repo link if different)*
+👉 **[harsh3588.github.io/portfolio](https://harsh3588.github.io/portfolio/)**
 
 ---
 
-## 🚀 About Me
+## 🎓 Education
 
-I'm **Harsh Vishwakarma**, a B.Tech Computer Science student at Galgotias University focused on engineering dependable backend systems, data workflows, and interactive digital products.
+- **B.Tech in Computer Science and Engineering** (2023 – 2027) — Galgotias University, Greater Noida, UP · CGPA: **7.56**
+- **Class XII** (2023) — M.D.R.L.V.M.H.S.S, Panna, MP
+- **Class X** (2021) — M.D.R.L.V.M.H.S.S, Panna, MP
 
-```text
-┌────────────────────────────────────────────────────┐
-│                 HARSH VISHWAKARMA                  │
-├────────────────────────────────────────────────────┤
-│ 🎓 B.Tech Computer Science · Galgotias University  │
-│ 💻 Java • Python • SQL • JavaScript                │
-│ 🌐 WebGL / Three.js Interactive Web                │
-│ ⚙️ Backend Engineering & APIs                      │
-│ 📊 Data Science & Machine Learning                 │
-│ 🧠 Data Structures & Algorithms                    │
-└────────────────────────────────────────────────────┘
+## 🛠️ Technical Skills
+
+- **Programming Languages:** Java, Python, SQL
+- **Core CS:** Object-Oriented Programming (OOP), Data Structures & Algorithms, DBMS, Operating Systems
+- **Networking:** OSI Model, TCP/IP, DNS, HTTP/HTTPS
+- **Cybersecurity:** Cybersecurity Fundamentals, Network Security, Authentication, Encryption
+- **Web Technologies:** HTML, CSS, JavaScript, JSP, Servlets
+- **Database:** MySQL
+- **Tools:** GitHub, VS Code, Eclipse
+- **Soft Skills:** Communication, Teamwork, Problem-Solving, Active Listening
+
+## 🚀 Projects
+
+- **[Cloud Commerce](https://github.com/Harsh3588/cloud_ecommerce)** — *Python, Flask, SQLite, SQLAlchemy, HTML, CSS, JavaScript*  
+  Full-stack e-commerce web application with product listings, product detail pages, and shopping cart functionality using Flask and SQLAlchemy.
+- **[Customer Churn Prediction & Visualization](https://github.com/Harsh3588/customer-churn-prediction)** — *Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Streamlit*  
+  Logistic Regression model predicting customer churn with **81.69% accuracy**, paired with an interactive Streamlit dashboard.
+- **[Daily Expense Tracker](https://github.com/Harsh3588/Daily-Expense-Tracker)** — *Java, JSP, Servlets, JDBC, MySQL*  
+  Web application to record and manage daily expenses with MySQL integration via JDBC.
+
+## 💼 Internship
+
+- **Altair Data Science Virtual Internship** (10 Weeks) — *AICTE – EduSkills*  
+  Gained hands-on exposure to data analysis and machine learning, applying data science concepts to practical problem-solving.
+
+## 📜 Certifications
+
+- Deloitte – Cyber Job Simulation
+- Google Android Developer
+- AWS Academy Cloud Foundations — Training
+- Data Analytics Master
+- Claude Code in Action
+- AI Fluency for Students
+- Java Full Stack Developer
+
+## 📬 Contact
+
+- **Phone:** +91-9131984852
+- **Email:** harshvishwakarma1556@gmail.com
+- **LinkedIn:** [linkedin.com/in/harsh-vishwakarma19](https://www.linkedin.com/in/harsh-vishwakarma19/)
+- **GitHub:** [github.com/Harsh3588](https://github.com/Harsh3588)
